@@ -13,7 +13,13 @@ public class SupprimerDepenseServlet extends HttpServlet {
     protected void doGet(HttpServletRequest req, HttpServletResponse res)
             throws IOException {
 
-        int id = Integer.parseInt(req.getParameter("id"));
+        int id;
+        try {
+            id = Integer.parseInt(req.getParameter("id"));
+        } catch (NumberFormatException e) {
+            res.sendError(HttpServletResponse.SC_BAD_REQUEST, "Identifiant invalide");
+            return;
+        }
         DepenseRepository.supprimer(id);
 
         res.sendRedirect("liste");

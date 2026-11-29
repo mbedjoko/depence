@@ -22,6 +22,7 @@ public class FiltrerDepenseServlet extends HttpServlet {
         List<depense> liste = DepenseRepository.filtrer(cat);
         req.setAttribute("depenses", liste);
         req.setAttribute("total", DepenseRepository.total(liste));
+        req.setAttribute("categorie", cat);
 
 
         req.getRequestDispatcher("index.jsp").forward(req, res);
