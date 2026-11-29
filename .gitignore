@@ -1,1 +1,4 @@
 /build/
+target/
+*.class
+*.war

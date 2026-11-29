@@ -1,16 +1,18 @@
 package dao;
 
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.atomic.AtomicInteger;
 import modele.depense;
 import java.util.ArrayList;
 import java.util.List;
 
 public class DepenseRepository {
 
-    private static List<depense> depenses = new ArrayList<>();
-    private static int compteur = 1;
+    private static final List<depense> depenses = new CopyOnWriteArrayList<>();
+    private static final AtomicInteger compteur = new AtomicInteger(1);
 
     public static void ajouter(String date, String desc, double montant, String categorie) {
-        depenses.add(new depense(compteur++, date, desc, montant, categorie));
+        depenses.add(new depense(compteur.getAndIncrement(), date, desc, montant, categorie));
     }
 
     public static List<depense> getToutes() {
@@ -23,8 +25,11 @@ public class DepenseRepository {
 
     public static List<depense> filtrer(String categorie) {
         List<depense> res = new ArrayList<>();
+        if (categorie == null || categorie.isBlank()) {
+            return new ArrayList<>(depenses);
+        }
         for (depense d : depenses) {
-            if (d.getCategorie().equalsIgnoreCase(categorie)) {
+            if (categorie.equalsIgnoreCase(d.getCategorie())) {
                 res.add(d);
             }
         }
